@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="565" viewBox="0 0 1040 565" role="img" aria-labelledby="title description">
+<title id="title">Rotor speed error reduction versus additional blade pitch travel</title>
+<desc id="description">Each point compares LCD1 with Search on the same simulated wind. Circles show profile 1 and diamonds show profile 2.</desc>
+<rect width="1040" height="565" fill="#f8fbfc" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112e45">
+<text x="32" y="44" text-anchor="start" font-size="28" fill="#112e45" font-weight="700">What changes when the turbulence changes?</text>
+<text x="32" y="76" text-anchor="start" font-size="18" fill="#486279" font-weight="400">40 paired inputs   /   80 Simulink runs   /   LCD1 relative to Search</text>
+<text x="82" y="124" text-anchor="start" font-size="18" fill="#112e45" font-weight="600">Reduction in RMS speed error (%)</text>
+<path d="M84.0 144.75V471" stroke="#d3e2e8"/>
+<text x="84.0" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">10</text>
+<path d="M159.5 144.75V471" stroke="#d3e2e8"/>
+<text x="159.5" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">15</text>
+<path d="M235.0 144.75V471" stroke="#d3e2e8"/>
+<text x="235.0" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">20</text>
+<path d="M310.5 144.75V471" stroke="#d3e2e8"/>
+<text x="310.5" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">25</text>
+<path d="M386.0 144.75V471" stroke="#d3e2e8"/>
+<text x="386.0" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">30</text>
+<path d="M461.5 144.75V471" stroke="#d3e2e8"/>
+<text x="461.5" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">35</text>
+<path d="M537.0 144.75V471" stroke="#d3e2e8"/>
+<text x="537.0" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">40</text>
+<path d="M612.5 144.75V471" stroke="#d3e2e8"/>
+<text x="612.5" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">45</text>
+<path d="M688.0 144.75V471" stroke="#d3e2e8"/>
+<text x="688.0" y="497" text-anchor="middle" font-size="16" fill="#112e45" font-weight="400">50</text>
+<path d="M84 471.0H688" stroke="#d3e2e8"/>
+<text x="66" y="476.0" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">35</text>
+<path d="M84 434.75H688" stroke="#d3e2e8"/>
+<text x="66" y="439.75" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">40</text>
+<path d="M84 398.5H688" stroke="#d3e2e8"/>
+<text x="66" y="403.5" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">45</text>
+<path d="M84 362.25H688" stroke="#d3e2e8"/>
+<text x="66" y="367.25" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">50</text>
+<path d="M84 326.0H688" stroke="#d3e2e8"/>
+<text x="66" y="331.0" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">55</text>
+<path d="M84 289.75H688" stroke="#d3e2e8"/>
+<text x="66" y="294.75" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">60</text>
+<path d="M84 253.5H688" stroke="#d3e2e8"/>
+<text x="66" y="258.5" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">65</text>
+<path d="M84 217.25H688" stroke="#d3e2e8"/>
+<text x="66" y="222.25" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">70</text>
+<path d="M84 181.0H688" stroke="#d3e2e8"/>
+<text x="66" y="186.0" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">75</text>
+<path d="M84 144.75H688" stroke="#d3e2e8"/>
+<text x="66" y="149.75" text-anchor="end" font-size="16" fill="#112e45" font-weight="400">80</text>
+<text x="386" y="538" text-anchor="middle" font-size="18" fill="#112e45" font-weight="600">Additional pitch travel (%)</text>
+<circle cx="281.41" cy="355.98" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="352.91" cy="422.74" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="331.30" cy="362.82" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="282.11" cy="360.62" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="252.56" cy="322.31" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="280.02" cy="334.17" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="263.04" cy="335.46" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="236.75" cy="339.62" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="300.47" cy="361.86" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="379.79" cy="370.73" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="301.91" cy="283.74" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="289.59" cy="333.77" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="298.67" cy="332.42" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="343.58" cy="347.31" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="339.20" cy="372.80" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="199.90" cy="350.80" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="227.12" cy="306.36" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="354.14" cy="369.07" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="263.38" cy="394.26" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="316.22" cy="341.63" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<circle cx="742.00" cy="146.00" r="6" fill="#00776e" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<text x="761" y="152" text-anchor="start" font-size="20" fill="#00776e" font-weight="700">Profile 1   ·   20 pairs</text>
+<text x="733" y="201" text-anchor="start" font-size="23" fill="#112e45" font-weight="600">51.8% lower error</text>
+<text x="733" y="235" text-anchor="start" font-size="21" fill="#112e45" font-weight="400">23.9% more travel</text>
+<text x="733" y="267" text-anchor="start" font-size="16" fill="#486279" font-weight="400">Median paired changes</text>
+<path d="M357.64 216.01l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M416.42 215.27l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M364.02 205.44l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M437.32 219.34l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M353.51 187.63l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M167.66 162.92l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M390.46 188.51l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M460.07 234.51l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M435.22 201.88l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M296.89 180.75l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M500.26 216.62l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M318.47 182.93l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M203.63 188.84l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M653.72 228.98l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M287.50 207.61l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M316.93 199.34l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M514.04 223.13l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M475.44 212.45l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M465.32 236.42l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M387.83 183.09l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<path d="M742.00 320.00l8 8 -8 8 -8 -8Z" fill="#b34a0d" fill-opacity=".85" stroke="white" stroke-width="1.25"/>
+<text x="761" y="334" text-anchor="start" font-size="20" fill="#b34a0d" font-weight="700">Profile 2   ·   20 pairs</text>
+<text x="733" y="383" text-anchor="start" font-size="23" fill="#112e45" font-weight="600">70.4% lower error</text>
+<text x="733" y="417" text-anchor="start" font-size="21" fill="#112e45" font-weight="400">30.2% more travel</text>
+<text x="733" y="449" text-anchor="start" font-size="16" fill="#486279" font-weight="400">Median paired changes</text>
+</g></svg>

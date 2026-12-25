@@ -6,7 +6,7 @@
 
 How much extra blade movement does it take to hold a 5 MW wind turbine at rated speed? I built a nonlinear model in Simulink, added tower motion and compared two fixed PI pitch controllers. My frequency-domain design reduced RMS rotor speed error by **55–69%** across three simulated wind tests. The blades travelled **18–26%** further.
 
-[Simulink models](models/) · [Run the comparison](#run-the-comparison) · [Original figures and results](results/) · [Python replay](replay.py)
+[Simulink models](models/) · [Run the comparison](#run-the-comparison) · [Thesis results](results/) · [40 new inputs](#follow-up-study-with-40-new-wind-inputs) · [Python replay](replay.py)
 
 ![Wind speed, rotor speed error and blade pitch during a drop in wind speed](figures/response.svg)
 
@@ -43,6 +43,20 @@ I applied each input to both controllers. Percentages use the Search controller 
 
 [Inspect all three time histories, the Bode plot and tower response →](results/)
 
+## Follow-up study with 40 new wind inputs
+
+In **all 40 pairs**, LCD1 reduced RMS rotor speed error and increased pitch travel. The size of that trade-off depended on the wind profile. The median reduction in speed error was **51.8%** for profile 1 and **70.4%** for profile 2.
+
+![Each point compares the two PI controllers on one additional turbulent wind input](figures/wind-sweep.svg)
+
+[Download the paired results](results/wind-sweep.csv) · [See the 80 Simulink runs](https://github.com/DoubelKiller/wind-turbine-control/actions/runs/51702585810) · [Calculation and plot](sweep_report.py)
+
+For this post-thesis study I kept both gain pairs fixed and changed only the turbulence. [The study](wind_sweep.m) uses 20 new random seeds for each of the two wind profiles, with the same input for both controllers. The original seed 7 remains reserved for the thesis. Seeds 101–120 drive profile 1 and 201–220 drive profile 2. Run `trials = wind_sweep()` or open the [Simulink study](https://github.com/DoubelKiller/wind-turbine-control/actions/workflows/wind-sweep.yml).
+
+Each dot represents one wind input, with both controllers evaluated over the same time window. I computed the percentage change within each pair before taking the median. Peak tower displacement was higher with LCD1 in 39 of 40 pairs. This measures sensitivity to the simulated turbulence within two mean wind profiles. Field loads and fatigue life remain open questions.
+
+The [candidate search](matlab/design/GPT_PI.m) used reference tracking, control effort and stability margins. Its optional wind disturbance term was disabled (`Gv = []`). The wind tests therefore assess disturbance rejection on a different objective from the one used to rank candidates. The comparison applies to these two fixed designs.
+
 ## Run the comparison
 
 ### MATLAB and Simulink
@@ -74,13 +88,7 @@ python3 verify.py
 python3 check_slx.py
 ```
 
-[replay.py](replay.py) integrates the reduced model with fourth-order Runge–Kutta at a 25 ms step. [verify.py](verify.py) checks the linear design, tower force balance, actuator limits and nonlinear metrics. [check_slx.py](check_slx.py) checks the gains, signal names and five shared plant subsystems inside both model files. Use `make plot` to regenerate the opening chart.
-
-## Testing new wind inputs
-
-For a separate follow-up study I kept both gain pairs fixed and changed only the turbulence. [The study](wind_sweep.m) uses 20 new random seeds for each of the two wind profiles, with the same input for both controllers. The original seed 7 remains reserved for the thesis. Run `trials = wind_sweep()` or open the [Simulink study](https://github.com/DoubelKiller/wind-turbine-control/actions/workflows/wind-sweep.yml).
-
-The [candidate search](matlab/design/GPT_PI.m) used reference tracking, control effort and stability margins. Its optional wind disturbance term was disabled (`Gv = []`). The wind tests therefore assess disturbance rejection on a different objective from the one used to rank candidates. The comparison applies to these two fixed designs.
+[replay.py](replay.py) integrates the reduced model with fourth-order Runge–Kutta at a 25 ms step. [verify.py](verify.py) checks the linear design, tower force balance, actuator limits and nonlinear metrics. [check_slx.py](check_slx.py) checks the gains, signal names and five shared plant subsystems inside both model files. Use `make plot` to regenerate both charts.
 
 ## Source and scope
 
