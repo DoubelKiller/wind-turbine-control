@@ -1,13 +1,15 @@
-function [metrics, trace] = run_thesis(scenario)
+function [metrics, trace] = run_thesis(scenario, seed)
 %RUN_THESIS Simulate both controller designs on an identical wind input.
 %   [metrics, trace] = run_thesis("wind1")  % Table 8
 %   [metrics, trace] = run_thesis("wind2")  % Section 7.6
 %   [metrics, trace] = run_thesis("steps")  % Table 7
+%   Pass a second argument to vary turbulence only. Seed 7 is the thesis case.
 %   trace.LCD1 and trace.Search contain the aligned signals in SI units
 %   except for blade angles (degrees).
 
 arguments
     scenario (1,1) string {mustBeMember(scenario,["wind1","wind2","steps"])} = "wind1"
+    seed (1,1) double {mustBeInteger,mustBeNonnegative,mustBeLessThan(seed,4294967296)} = 7
 end
 root = fileparts(mfilename('fullpath'));
 originalPath = path;
@@ -18,11 +20,11 @@ p = plant_parameters();
 % I keep the sampling grids and evaluation windows from the thesis.
 switch scenario
     case "wind1"
-        [time, speed] = wind_profile_1();
+        [time, speed] = wind_profile_1(seed);
         grid = linspace(0,time(end),12000)';
         start = 100;
     case "wind2"
-        [time, speed] = wind_profile_2();
+        [time, speed] = wind_profile_2(seed);
         grid = linspace(0,time(end),12000)';
         start = 100;
     case "steps"

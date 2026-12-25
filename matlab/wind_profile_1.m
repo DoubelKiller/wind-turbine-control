@@ -1,6 +1,9 @@
-function [t, v] = wind_profile_1()
+function [t, v] = wind_profile_1(seed)
 % Adapted from region3_wind.m. Keep the numerical generator and restore
 % the caller's random stream. No figures or workspace files are created.
+if nargin < 1
+    seed = 7;
+end
 previous = rng;
 restore = onCleanup(@() rng(previous));
 
@@ -24,7 +27,7 @@ turb_fade_time = 40;      % [s]
 % 0.06 = rolig vind, 0.08 = normal, 0.10-0.12 = hårdere test
 TI = 0.08;
 
-rng(7, 'twister');                   % samme vind hver gang
+rng(seed, 'twister');                   % samme vind hver gang
 
 %% 2. Middelvind vm(t)
 

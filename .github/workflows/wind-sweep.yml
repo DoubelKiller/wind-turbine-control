@@ -1,0 +1,42 @@
+name: Wind sensitivity study
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/wind-sweep.yml"
+      - "models/**"
+      - "matlab/plant_parameters.m"
+      - "matlab/wind_profile_*.m"
+      - "run_thesis.m"
+      - "wind_sweep.m"
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: 40 paired wind inputs in Simulink
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2025b
+          products: Simulink
+      - uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
+        with:
+          command: trials = wind_sweep(); writetable(trials,'sweep.csv')
+      - name: Record paired measurements
+        run: |
+          test "$(wc -l < sweep.csv)" -eq 41
+          cat sweep.csv
+          {
+            echo '## Simulink results for 40 additional wind inputs'
+            echo
+            echo 'Each row contains two runs with identical wind. Seed 7 remains reserved for the original thesis.'
+            echo
+            echo '```csv'
+            cat sweep.csv
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,6 +1,9 @@
-function [t, v_m2] = wind_profile_2()
+function [t, v_m2] = wind_profile_2(seed)
 % Adapted from vindmodel2.m. Keep the numerical generator and restore
 % the caller's random stream. No figures or workspace files are created.
+if nargin < 1
+    seed = 7;
+end
 previous = rng;
 restore = onCleanup(@() rng(previous));
 
@@ -74,7 +77,7 @@ vm_m2(t < t_hold) = v0;
 vm_m2 = softLimit(vm_m2, v_min + 0.90, v_max - 0.90);
 
 % Turbulens
-rng(7, 'twister');
+rng(seed, 'twister');
 vt_m2 = makeHenriksenTurbulence(t, Ts, vm_m2, sigma_turb_M2, t_hold, turb_fade_time);
 
 % Samlet vindsignal

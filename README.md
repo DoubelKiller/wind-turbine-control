@@ -76,6 +76,12 @@ python3 check_slx.py
 
 [replay.py](replay.py) integrates the reduced model with fourth-order Runge–Kutta at a 25 ms step. [verify.py](verify.py) checks the linear design, tower force balance, actuator limits and nonlinear metrics. [check_slx.py](check_slx.py) checks the gains, signal names and five shared plant subsystems inside both model files. Use `make plot` to regenerate the opening chart.
 
+## Testing new wind inputs
+
+For a separate follow-up study I kept both gain pairs fixed and changed only the turbulence. [The study](wind_sweep.m) uses 20 new random seeds for each of the two wind profiles, with the same input for both controllers. The original seed 7 remains reserved for the thesis. Run `trials = wind_sweep()` or open the [Simulink study](https://github.com/DoubelKiller/wind-turbine-control/actions/workflows/wind-sweep.yml).
+
+The [candidate search](matlab/design/GPT_PI.m) used reference tracking, control effort and stability margins. Its optional wind disturbance term was disabled (`Gv = []`). The wind tests therefore assess disturbance rejection on a different objective from the one used to rank candidates. The comparison applies to these two fixed designs.
+
 ## Source and scope
 
 My individual DTU thesis, *Modellering og regulering af en vindmølle*, was submitted on 26 June 2026. The models, design scripts and [selected thesis figures](results/) come from that project. I removed the local computer username from the model metadata and kept the block definitions intact. The wind generators and parameter setup are adapted from the project scripts. The common runner, automated checks and Python replay were added for this repository.
