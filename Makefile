@@ -3,6 +3,7 @@ PYTHON ?= python3
 
 check:
 	$(PYTHON) -B verify.py
+	$(PYTHON) -B check_slx.py
 
 plot:
 	$(PYTHON) -B plot.py

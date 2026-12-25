@@ -13,3 +13,18 @@ jobs:
       - run: make check
       - run: make plot
       - run: git diff --exit-code -- figures/response.svg
+  simulink:
+    name: Compare both controllers in Simulink
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
+        with:
+          release: R2025b
+          products: Simulink
+      - uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
+        with:
+          command: check_thesis

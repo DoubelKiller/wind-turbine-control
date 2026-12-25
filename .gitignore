@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+*.asv
+*.autosave
+*.slxc
+*.slx.original
+slprj/
+matlab/design/files/

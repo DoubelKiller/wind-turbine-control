@@ -2,62 +2,85 @@
 
 [![Automated checks](https://github.com/DoubelKiller/wind-turbine-control/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DoubelKiller/wind-turbine-control/actions/workflows/ci.yml) · [Engineering portfolio](https://github.com/DoubelKiller)
 
-**Eduard Lych · BSc Electrical Engineering · Technical University of Denmark · June 2026**  
-MATLAB · Simulink · PI tuning · Nonlinear simulation · Python
+**Eduard Lych · BSc thesis in Electrical Engineering · DTU · 20 ECTS · June 2026**
 
-How much blade movement is it worth spending to keep a turbine at rated speed? In my bachelor’s project I modelled a 5 MW turbine above rated wind speed and tuned two pitch controllers. On the same synthetic wind profile, the controller with stronger integral action reduced RMS rotor speed error by **55.1%** and increased cumulative pitch travel by **24.4%**.
+How much extra blade movement does it take to hold a 5 MW wind turbine at rated speed? I built a nonlinear model in Simulink, added tower motion and compared two fixed PI pitch controllers. My frequency-domain design reduced RMS rotor speed error by **55–69%** across three simulated wind tests. The blades travelled **18–26%** further.
 
-[Run the comparison](#run-the-comparison) · [MATLAB design](pitch_design.m) · [Python model](replay.py) · [Thesis results](data/reference.csv)
+[Simulink models](models/) · [Run the comparison](#run-the-comparison) · [Original figures and results](results/) · [Python replay](replay.py)
 
-![Simulated wind, rotor speed error and actual blade pitch from 500 to 580 seconds for both PI designs](figures/response.svg)
+![Wind speed, rotor speed error and blade pitch during a drop in wind speed](figures/response.svg)
 
-*The shaded interval shows the response to falling wind. Near 546 s, the controller in teal has already reduced blade pitch enough to bring the rotor almost back to rated speed. The dashed curve is still about 0.066 rad/s below target. The chart comes from the Python replay.*
+*At 546 s the rotor with the teal controller is almost back at rated speed. The other rotor is still about 0.066 rad/s below target. This 80 s window comes from the independent Python replay of wind profile 1.*
 
-## Why the two controllers behave differently
+## The control problem
 
-At **17.24 m/s** wind speed the rotor turns at **12.1 rpm** with a pitch angle of **19.38°**. If the rotor speeds up, the controller increases pitch to shed aerodynamic torque. I included an actuator time constant of 0.10 s, a pitch-rate limit of ±8°/s and one fore–aft tower mode. Tower velocity changes the wind speed seen by the rotor.
+Above rated wind speed, pitching the blades reduces aerodynamic torque. I used the NREL 5 MW reference turbine as the starting point and modelled the rotor, generator load, pitch actuator and first fore–aft tower mode. The actuator has a 0.10 s time constant and a rate limit of ±8°/s.
 
-I linearised the model around this operating point and kept both gain crossovers below the tower mode at 2.04 rad/s. The two designs have almost the same crossover, yet their integral times differ by a factor of eight.
+![Original Simulink closed loop with PI controller, pitch actuator, aerodynamics, rotor and tower feedback](figures/closed-loop.png)
 
-| Tuning method | Kp | Ki | Integral time | Crossover | Phase margin |
+*The lower loop feeds tower velocity back into the wind seen by the rotor. As the tower moves downwind, the relative wind speed falls. [See the aerodynamic subsystem](figures/aerodynamics.png).*
+
+I linearised the model at **17.24 m/s**, **12.1 rpm** and **19.38°** blade pitch. Both controllers cross unity gain well below the tower mode at 2.04 rad/s. Their integral times differ by a factor of eight, which explains why one corrects sustained speed errors faster.
+
+| PI controller | Kp | Ki | Integral time | Crossover | Phase margin |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| LCD1 · frequency-domain design | 148.9421 | 55.8162 | 2.67 s | 0.7495 rad/s | 60.0° |
-| Search · candidate comparison | 165.53 | 7.5068 | 22.05 s | 0.7464 rad/s | 83.1° |
+| [LCD1 · frequency design](matlab/design/LCD1_PI.m) | 148.9421 | 55.8162 | 2.67 s | 0.7495 rad/s | 60.0° |
+| [Search · candidate ranking](matlab/design/GPT_PI.m) | 165.53 | 7.5068 | 22.05 s | 0.7464 rad/s | 83.1° |
 
-The search used ChatGPT to help compare PI candidates for overshoot, settling, controller effort and stability margin. Both controllers run a fixed PI law on the rotor speed error in rad/s, with output in degrees. The longer integral time makes the search design slower to correct sustained disturbances.
+I used ChatGPT to help develop the second tuning method. It ranks PI candidates on transient response, controller effort and stability margins. The original figures label this controller **ChatGPT PI**. Both models run a conventional fixed PI law using speed error in rad/s and pitch in degrees.
 
-## What changed in simulation
+## Results from the thesis
 
-The table compares the original Simulink results with an independent Python implementation of the same reduced model. Each pair uses the same 700 s synthetic input. The first 100 s are excluded from the metrics.
+I applied each input to both controllers. Percentages use the Search controller as the baseline. Each row compares the same evaluation window within that test.
 
-| Metric | Simulink LCD1 | Simulink Search | Replay LCD1 | Replay Search |
+| Simulink experiment | RMS error, LCD1 / Search (rad/s) | Error reduction | Pitch travel, LCD1 / Search (°) | Extra travel |
 | --- | ---: | ---: | ---: | ---: |
-| RMS speed error, rad/s | 0.0087305 | 0.019433 | 0.0087440 | 0.019439 |
-| Total pitch travel, ° | 319.25 | 256.69 | 320.12 | 257.67 |
-| Peak absolute pitch rate, °/s | 2.4076 | 2.1274 | 2.4885 | 2.2393 |
-| Peak absolute tower displacement, m | 0.12564 | 0.097456 | 0.12655 | 0.10133 |
+| [Wind steps](results/steps.csv) | 0.0008221 / 0.0020814 | 60.5% | 15.87 / 13.41 | 18.3% |
+| [Wind profile 1](data/reference.csv) | 0.0087305 / 0.019433 | 55.1% | 319.25 / 256.69 | 24.4% |
+| [Wind profile 2](results/wind2.csv) | 0.0048542 / 0.015758 | 69.2% | 182.99 / 145.45 | 25.8% |
 
-I chose LCD1 because the priority was rotor speed regulation. Its peak tower displacement was also **28.9% larger** in this test. For a design focused on structural lifetime, I would evaluate fatigue loads over multiple wind realisations. Pitch travel alone cannot establish component wear.
+**My choice was LCD1.** Speed regulation was the main objective. The cost was most visible in the tower response to profile 1, where peak displacement rose from 97.46 to 125.64 mm. On profile 2 the gap narrowed to about 3 mm. Evaluating fatigue life would require more wind realisations and structural load data.
 
-**A separate physical consistency check.** With pitch held fixed, the steady thrust increment of 87,537.5 N divided by the equivalent tower stiffness predicts **48.35 mm** displacement. The original open-loop simulation settled at **48.34 mm**. This checks the static force balance within the model.
+[Inspect all three time histories, the Bode plot and tower response →](results/)
 
 ## Run the comparison
 
-Use Python 3.9 or later. All Python calculations and the SVG plot use the standard library.
+### MATLAB and Simulink
+
+From the repository root in MATLAB R2025b with Simulink, run
+
+```matlab
+[metrics, trace] = run_thesis("wind1");
+disp(metrics)
+plot(trace.LCD1.time_s, [trace.LCD1.error_rad_s trace.Search.error_rad_s])
+xlabel('Time (s)')
+ylabel('Rotor speed error (rad/s)')
+legend('LCD1','Search')
+grid on
+```
+
+- Replace `"wind1"` with `"wind2"` or `"steps"` for the other experiments. Run `check_thesis` to check all six simulations against the archived results.
+- [run_thesis.m](run_thesis.m) prepares the [parameters](matlab/plant_parameters.m), supplies the wind series and stop time to each model and aligns the logged signals. It needs no saved MATLAB workspace.
+- Explore the original [LCD1 model](models/HERE_dynamik_PI.slx) and [Search model](models/HERE_dynamik_GPT.slx). Run them through the entry point above to supply their workspace variables.
+- Run `[Kp, Ki, wc, margin] = pitch_design()` in base MATLAB to reproduce the gain calculation. The two original [design scripts](matlab/design/) additionally require Control System Toolbox. The optional grid search evaluates 48,400 gain pairs and saves plots under `files/` in its working directory.
+
+### Python without MATLAB
+
+Python 3.9 or later and the standard library are enough to replay profile 1.
 
 ```sh
 python3 replay.py
-make check
-make plot
+python3 verify.py
+python3 check_slx.py
 ```
 
-- [The replay](replay.py) evaluates the empirical power coefficient on a bilinear lookup grid, computes rotor torque and thrust, then integrates rotor speed, blade pitch, the PI integrator and tower motion with fourth-order Runge–Kutta at a 25 ms step.
-- [The checks](verify.py) recalculate both crossover frequencies and margins, the tower force balance, actuator limits and the four metrics for each tuning. The RMS error and travel match the published table to within 0.4% relative difference. The largest peak discrepancy is about 5.3%. The integration and output sampling differ from Simulink.
-- [The plot](plot.py) shows an 80 s window. Metrics use the full evaluation interval on a 12,000-point uniform grid over 700 s. Travel is the trapezoidal integral of absolute pitch rate estimated from actual pitch.
-- In MATLAB, run `[Kp, Ki, wc, margin] = pitch_design()` to repeat the LCD1 calculation. GitHub Actions runs the Python checks and regenerates the chart.
+[replay.py](replay.py) integrates the reduced model with fourth-order Runge–Kutta at a 25 ms step. [verify.py](verify.py) checks the linear design, tower force balance, actuator limits and nonlinear metrics. [check_slx.py](check_slx.py) checks the gains, signal names and five shared plant subsystems inside both model files. Use `make plot` to regenerate the opening chart.
 
-## Evidence and scope
+## Source and scope
 
-My thesis, *Modellering og regulering af en vindmølle*, covers the operating point in §3, the synthetic input in §5.1, the tower check in Table 5, the linearised plant in Eq. 100, PI tuning in Table 6 and the original results in Table 8. [The wind series](data/wind.csv) contains the project’s synthetic test input sampled every 50 ms from 0 to 700 s, rounded to five decimal places. The PI calculation adapts my MATLAB work. The portable solver, checks and chart were added for this repository.
+My individual DTU thesis, *Modellering og regulering af en vindmølle*, was submitted on 26 June 2026. The models, design scripts and [selected thesis figures](results/) come from that project. I removed the local computer username from the model metadata and kept the block definitions intact. The wind generators and parameter setup are adapted from the project scripts. The common runner, automated checks and Python replay were added for this repository.
 
-The model uses parameters from Jonkman et al., *Definition of a 5-MW Reference Wind Turbine for Offshore System Development*, NREL/TP-500-38060 (2009), an empirical power coefficient and a local thrust approximation. The results describe one simulated scenario. No field measurements, full aeroelastic validation or turbine deployment are claimed.
+The results describe a reduced-order simulation with synthetic wind, an empirical power coefficient and a local thrust approximation. They do not establish field performance or structural lifetime.
+
+- J. Jonkman et al., *Definition of a 5-MW Reference Wind Turbine for Offshore System Development*, NREL/TP-500-38060, 2009.
+- L. C. Henriksen, *Model Predictive Control of a Wind Turbine*, DTU, IMM-M.Sc.-2007-41, 2007. The turbulence filter uses approximations to the curves in Figure 2.2.
